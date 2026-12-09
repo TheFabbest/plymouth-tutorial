@@ -11,6 +11,7 @@
 # ========================================== 
 
 pet_count = 0;
+old_pet_count = -1;
 
 dog_sprite = Sprite();
 
@@ -38,12 +39,18 @@ fun pet() {
     current_frame = 1;
 }
 
+slow_down = 0;
 fun update() {
   if (current_frame > 0) {
-    current_frame = (current_frame + 1);
+    slow_down = slow_down + 1;
+    if (slow_down >= 2) {
+      current_frame = (current_frame + 1);
 
-    if (current_frame == 13) {
-      current_frame = 0;
+      if (current_frame == 13) {
+        current_frame = 0;
+      }
+
+      slow_down = 0;
     }
   }
   dog_sprite.SetImage(images[current_frame]);
@@ -56,7 +63,11 @@ fun keyboard_callback(){
 Plymouth.SetKeyboardInputFunction(keyboard_callback);
 
 fun refresh_callback() {
-  write("Pet count: " + pet_count);
+  if (old_pet_count != pet_count) {
+    old_pet_count = pet_count;
+    write("Pet count: " + pet_count);
+  }
+
   update();
 }
 
